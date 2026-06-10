@@ -1,0 +1,16 @@
+{
+    "Name": "S A D",
+    "Age": { "Years": 15, "Months": 9, "Weeks": 1, "Days": 3 },
+    "Choice of institution": "s",
+    "UTME score": { "English": 3, "S": 3 },
+    "GCE grade": { "English": "2", "S": "2" },
+    "WAEC grade": { "English": "2", "2": "2" },
+    "equipment": {
+        "laptop": "HP Envy x360 2-in-1 laptop 15-fe1073cl",
+        "earbuds": "Redmi Buds 6 play"
+    },
+    "prospective_additions": {
+        "earbuds": "Oneplus Buds 3",
+        "mouse": "Logitech M650"
+    }
+}
