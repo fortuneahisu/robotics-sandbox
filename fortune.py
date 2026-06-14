@@ -1,11 +1,12 @@
-"""A complete program of my current 'glitch OS'"""
+"""A complete program of my current 'glitch OS' stats"""
 
 import datetime
 
-from iostream import fix_file, load_data, save_data  # , remove
+from iostream import fix_file, load_data, save_data
 
 
 def birthday(yyyy, mm, dd):
+    """Find the time from user's birth"""
     year = int(datetime.datetime.now().strftime("%Y"))
     month = int(datetime.datetime.now().strftime("%m"))
     day = int(datetime.datetime.now().strftime("%d"))
@@ -33,7 +34,8 @@ def birthday(yyyy, mm, dd):
     return age
 
 
-def birthday_UI():
+def birthday_ui():
+    """Birthday subfunction"""
     year = int(datetime.datetime.now().strftime("%Y"))
     age_split = []
     while True:
@@ -61,72 +63,72 @@ def birthday_UI():
     return birthday(int(age_split[2]), int(age_split[1]), int(age_split[0]))
 
 
-def UTME_score_input():
-    subject2 = input("2nd subject: ")
-    subject3 = input("3rd subject: ")
-    subject4 = input("4th subject: ")
+def utme_score_input():
+    """UTME score input"""
+    print("-" * 22)
+    print("UTME information input")
+    print("-" * 22)
+    print("First subject is automatically English")
+    subject2 = input("2nd UTME subject: ")
+    subject3 = input("3rd UTME subject: ")
+    subject4 = input("4th UTME subject: ")
     while True:
         try:
             english_score = int(input("English: "))
-            subject2_score = int(input(f"{subject2.capitalize()}: "))
-            subject3_score = int(input(f"{subject3.capitalize()}: "))
-            subject4_score = int(input(f"{subject4.capitalize()}: "))
-            break
+            utme_scores = {
+                "English": english_score,
+                f"{subject2.capitalize()}": int(input(f"{subject2.capitalize()}: ")),
+                f"{subject3.capitalize()}": int(input(f"{subject3.capitalize()}: ")),
+                f"{subject4.capitalize()}": int(input(f"{subject4.capitalize()}: ")),
+            }
+            if utme_score_verification(utme_scores):
+                utme_scores["Total"] = (
+                    english_score
+                    + utme_scores[subject2.capitalize()]
+                    + utme_scores[subject3.capitalize()]
+                    + utme_scores[subject4.capitalize()]
+                )
+                break
+            print("One of your inputs has been deemed invalid")
+            continue
         except ValueError as err:
             print(err)
             continue
-    return {
-        "English": english_score,
-        f"{subject2.capitalize()}": subject2_score,
-        f"{subject3.capitalize()}": subject3_score,
-        f"{subject4.capitalize()}": subject4_score,
-    }
+    return utme_scores
 
 
-def WASSCE_grade_input():
+def utme_score_verification(utme_scores):
+    """UTME scores verification"""
+    for subject in utme_scores:
+        if utme_scores[subject] > 100:
+            return False
+        if utme_scores[subject] < 0:
+            return False
+    return True
+
+
+def wassce_grade_input():
+    """Grade input function"""
+    print("-" * 24)
+    print("5 relevant WAEC subjects")
+    print("-" * 24)
+    print("First subject is automatically English")
     subject2 = input("2nd subject: ")
     subject3 = input("3rd subject: ")
     subject4 = input("4th subject: ")
     subject5 = input("5th subject: ")
-    subject6 = input("6th subject: ")
-    subject7 = input("7th subject: ")
-    subject8 = input("8th subject: ")
-    subject9 = input("9th subject: ")
     while True:
         try:
-            english_grade = input("English: ")
-            subject2_grade = input(f"{subject2.capitalize()}: ").upper()
-            subject3_grade = input(f"{subject3.capitalize()}: ").upper()
-            subject4_grade = input(f"{subject4.capitalize()}: ").upper()
-            subject5_grade = input(f"{subject5.capitalize()}: ").upper()
-            subject6_grade = input(f"{subject6.capitalize()}: ").upper()
-            subject7_grade = input(f"{subject7.capitalize()}: ").upper()
-            subject8_grade = input(f"{subject8.capitalize()}: ").upper()
-            subject9_grade = input(f"{subject9.capitalize()}: ").upper()
             grade = {
-                "English": english_grade,
-                subject2.capitalize(): subject2_grade,
-                subject3.capitalize(): subject3_grade,
-                subject4.capitalize(): subject4_grade,
-                subject5.capitalize(): subject5_grade,
-                subject6.capitalize(): subject6_grade,
-                subject7.capitalize(): subject7_grade,
-                subject8.capitalize(): subject8_grade,
-                subject9.capitalize(): subject9_grade,
+                "English": input("English: ").upper(),
+                subject2.capitalize(): input(f"{subject2.capitalize()}: ").upper(),
+                subject3.capitalize(): input(f"{subject3.capitalize()}: ").upper(),
+                subject4.capitalize(): input(f"{subject4.capitalize()}: ").upper(),
+                subject5.capitalize(): input(f"{subject5.capitalize()}: ").upper(),
             }
-            for subject in grade:
-                if grade[subject] not in [
-                    "A1",
-                    "B2",
-                    "B3",
-                    "C4",
-                    "C5",
-                    "C6",
-                    "D7",
-                    "E8",
-                    "F9",
-                ]:
-                    print(f"{subject} should be graded correctly")
+            if wassce_grade_verification(grade):
+                break
+            print("Some of your grades are invalid")
             continue
         except ValueError as err:
             print(err)
@@ -134,29 +136,74 @@ def WASSCE_grade_input():
     return grade
 
 
+def wassce_grade_verification(grade):
+    """Grade verification function"""
+    for subject in grade:
+        if grade[subject] not in [
+            "A1",
+            "B2",
+            "B3",
+            "C4",
+            "C5",
+            "C6",
+            "D7",
+            "E8",
+            "F9",
+        ]:
+            return False
+    return True
+
+
+def eligibility_score(info):
+    """Determine admission for user"""
+    eligibility = 0
+    eligibility += info["UTME score"]["Total"] / 5
+    grade_matching = {
+        "A1": 4,
+        "B2": 3.25,
+        "B3": 2.5,
+        "C4": 1.75,
+        "C5": 1,
+        "C6": 0.25,
+        "D7": 0,
+        "E8": 0,
+        "F9": 0,
+    }
+    for subject in info["WAEC grade"]:
+        eligibility += grade_matching[info["WAEC grade"][subject]]
+    return eligibility
+
+
+def is_eligible(info):
+    eligible = False
+    if info["UTME score"]["Total"] < 180:
+        return eligible
+    for subject in info["WAEC grade"]:
+        if info["WAEC grade"][subject] in ["D7", "E8", "F9"]:
+            return eligible
+    if info["Eligigbility Score"] < 50:
+        return eligible
+    eligible = True
+    return eligible
+
+
 def scrapper():
-    information = "information.json"
-    fix_file(information)
+    """Final collector function"""
     firstname = input("First name: ").capitalize()
     surname = input("Surname: ").capitalize()
     middlename = input("Middle name: ").capitalize()
+    information = f"{surname}_{firstname}_{middlename}.json"
+    fix_file(information)
     info = load_data(information)
     info = {
         "Name": f"{surname} {firstname} {middlename}",
-        "Age": birthday_UI(),
-        "Choice of institution": input("Choice of institution: "),
-        "UTME score": UTME_score_input(),
-        "GCE grade": WASSCE_grade_input(),
-        "WAEC grade": WASSCE_grade_input(),
-        "equipment": {
-            "laptop": "HP Envy x360 2-in-1 laptop 15-fe1073cl",
-            "earbuds": "Redmi Buds 6 play",
-        },
-        "prospective_additions": {
-            "earbuds": "Oneplus Buds 3",
-            "mouse": "Logitech M650",
-        },
+        "Age": birthday_ui(),
+        "Choice of institution": input("Choice of institution: ").upper(),
+        "UTME score": utme_score_input(),
+        "WAEC grade": wassce_grade_input(),
     }
+    info["Eligigbility Score"] = eligibility_score(info)
+    info["Status"] = "Admitted" if is_eligible(info) else "Declined"
     save_data(info, information)
     print("DONE")
 
