@@ -1,4 +1,4 @@
-"""A complete program of my current 'glitch OS' stats"""
+"""An admission status simulator"""
 
 import datetime
 
