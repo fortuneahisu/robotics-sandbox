@@ -202,8 +202,11 @@ def scrapper():
         "UTME score": utme_score_input(),
         "WAEC grade": wassce_grade_input(),
     }
+    info["UTME score"]["File Path"] = (
+        f"C:\\Users\\mercy\\Downloads\\{surname}_{firstname}_{middlename}_Result_Slip.PDF"
+    )
     info["Eligigbility Score"] = eligibility_score(info)
-    info["Status"] = "Admitted" if is_eligible(info) else "Declined"
+    info["Admission"] = True if is_eligible(info) else False
     save_data(info, information)
     print("DONE")
 
