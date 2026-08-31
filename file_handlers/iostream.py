@@ -25,7 +25,6 @@ def fix_file(database):
         print(f"'{database}' was non-existent. Initialising...")
         return create(database)
 
-
 def load_data(database):
     """Load database"""
     if os.path.exists(database):
