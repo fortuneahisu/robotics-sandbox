@@ -2,7 +2,7 @@
 
 import math as np
 
-import file_handlers.iostream as db
+import iostream as db
 
 IOFILE = "extensive_map.json"
 db.fix_file(IOFILE)
