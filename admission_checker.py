@@ -1,4 +1,4 @@
-"""An admission status simulator"""
+"""An admission status calculator"""
 
 from iostream import fix_file, load_data, save_data
 
