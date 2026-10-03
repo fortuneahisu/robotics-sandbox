@@ -1,4 +1,5 @@
 """Calculates age, precise to days"""
+
 import datetime
 
 
@@ -85,5 +86,5 @@ def birthday_ui():
     return birthday(int(age_split[2]), int(age_split[1]), int(age_split[0]))
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     birthday_ui()

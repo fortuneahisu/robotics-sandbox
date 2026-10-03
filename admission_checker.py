@@ -1,8 +1,7 @@
 """An admission status calculator"""
 
-from iostream import fix_file, load_data, save_data
-
 from existence_length import birthday_ui
+from iostream import fix_file, load_data, save_data
 
 
 def utme_score_input():
@@ -99,7 +98,7 @@ def wassce_grade_verification(grade):
 def eligibility_score(info):
     """Determine admission for user"""
     eligibility = 0
-    eligibility += info["UTME score"]["Total"] / (16/3)
+    eligibility += info["UTME score"]["Total"] / (16 / 3)
     grade_matching = {
         "A1": 4,
         "B2": 3.6,
