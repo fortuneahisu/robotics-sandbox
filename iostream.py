@@ -6,7 +6,7 @@ import os
 
 def create(database):
     """Create database"""
-    with open(database, "w", encoding="ANSI"):
+    with open(database, "w", encoding="UTF-8"):
         data = {}
         print(f"{database} initialised")
         save_data(data, database)
@@ -16,7 +16,7 @@ def create(database):
 def fix_file(database):
     """Fix corrupted files"""
     try:
-        with open(database, "r", encoding="ANSI") as file:
+        with open(database, "r", encoding="UTF-8") as file:
             return dict(json.load(file))
     except json.JSONDecodeError:
         print(f"'{database}' was corrupted or malformed. Re-initializing...")
@@ -28,7 +28,7 @@ def fix_file(database):
 def load_data(database):
     """Load database"""
     if os.path.exists(database):
-        with open(database, "r", encoding="ANSI") as file:
+        with open(database, "r", encoding="UTF-8") as file:
             return dict(json.load(file))
     create(database)
     return {}
@@ -36,7 +36,7 @@ def load_data(database):
 
 def save_data(data, database):
     """Save database"""
-    with open(database, "w", encoding="ANSI") as file:
+    with open(database, "w", encoding="UTF-8") as file:
         json.dump(data, file)
         return {}
 
