@@ -1,12 +1,12 @@
 # alter_ego
 
 <p align="left">
-  <a href="https://python.org"><img src="https://shields.io" alt="Python"></a>
-  <a href="https://github.com"><img src="https://shields.io" alt="C/C++"></a>
-  <a href="LICENSE"><img src="https://shields.io" alt="License"></a>
-  <a href="CODE_OF_CONDUCT.md"><img src="https://shields.io" alt="Code of Conduct"></a>
-  <a href="https://github.com/issues"><img src="https://shields.io" alt="Open Issues"></a>
-  <a href="README.md"><img src="https://shields.io" alt="Learning Project"></a>
+  <a href="https://python.org"><img src="https://img.shields.io" alt="Python"></a>
+  <a href="https://github.com"><img src="https://img.shields.io" alt="C/C++"></a>
+  <a href="LICENSE"><img src="https://img.shields.io" alt="License"></a>
+  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io" alt="Code of Conduct"></a>
+  <a href="https://github.com/issues"><img src="https://img.shields.io" alt="Open Issues"></a>
+  <a href="README.md"><img src="https://img.shields.io" alt="Learning Project"></a>
 </p>
 
 A small collection of Python utility scripts and models. This repository contains a set of standalone scripts used for simple data checks and modeling tasks. The primary entrypoint in this workspace is `trinity_study_model.py`.
