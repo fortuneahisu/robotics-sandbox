@@ -1,5 +1,7 @@
 """Extensive trinity study model"""
 
+# SPDX-License-Identifier: GPL-3.0-only
+
 import math as np
 
 import iostream as db

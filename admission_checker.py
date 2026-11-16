@@ -1,5 +1,7 @@
 """An admission status calculator"""
 
+# SPDX-License-Identifier: GPL-3.0-only
+
 from existence_length import birthday_ui
 from iostream import fix_file, load_data, save_data
 

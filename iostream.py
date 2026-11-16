@@ -1,5 +1,7 @@
 """Custom input_output stream"""
 
+# SPDX-License-Identifier: GPL-3.0-only
+
 import json
 import os
 

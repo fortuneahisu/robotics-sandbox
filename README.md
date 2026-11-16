@@ -2,15 +2,15 @@
 
 | Environment                  | Language / Tools                                   | Project Configuration           |
 | :--------------------------- | :------------------------------------------------- | :------------------------------ |
-| 🐍 **Python:** 3.14+         | 🛠️ **C/C++:** MSVC / GCC                           | ⚖️ **License:** GNU GPLv3       |
+| 🐍 **Python:** 3.6+ syntax   | 🛠️ **C/C++:** MSVC / GCC                           | ⚖️ **License:** [GNU GPLv3](LICENSE) |
 | 🛡️ **Conduct:** Covenant 2.1 | 🐛 **Tracking:** [Open Issues](https://github.com) | 🚀 **Type:** Learning Workspace |
 
 A small collection of Python utility scripts and models. This repository contains a set of standalone scripts used for simple data checks and modeling tasks. The primary entrypoint in this workspace is `trinity_study_model.py`.
 
 ## Requirements
 
-- Python 3.8 or newer
-- No external dependencies required by default (check individual scripts for specifics).
+- Python 3.6 or newer; the scripts use f-string syntax. This is a syntax-based minimum, not a claim that every Python version has been tested.
+- No third-party packages are required. The scripts use the Python standard library and, where needed, local modules included in this repository.
 
 ## Quick start
 
@@ -48,7 +48,10 @@ Contributions are welcome. Open an issue or submit a pull request with a clear d
 
 ## License
 
-If you plan to publish this project, add a license file. Otherwise assume private use.
+This project is licensed under the GNU General Public License, version 3 only
+(GPL-3.0-only). See [LICENSE](LICENSE) for the full license text. The Python
+source files carry SPDX license identifiers; other project files are covered
+by the same license unless a file states otherwise.
 
 ---
 
