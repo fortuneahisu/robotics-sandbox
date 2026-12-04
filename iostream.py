@@ -10,7 +10,7 @@ def create(database):
     """Create database"""
     with open(database, "w", encoding="UTF-8"):
         data = {}
-        print(f"{database} initialised")
+        print(f"{database} initialized")
         save_data(data, database)
         return {}
 
@@ -24,7 +24,7 @@ def fix_file(database):
         print(f"'{database}' was corrupted or malformed. Re-initializing...")
         return create(database)
     except FileNotFoundError:
-        print(f"'{database}' was non-existent. Initialising...")
+        print(f"'{database}' was non-existent. Initializing...")
         return create(database)
 
 def load_data(database):

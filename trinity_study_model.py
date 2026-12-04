@@ -8,9 +8,9 @@ import iostream as db
 
 IOFILE = "extensive_map.json"
 db.fix_file(IOFILE)
-mapfile = db.load_data(IOFILE)
-mapfile = {}
-MAGIC_DIG = 14.66671875  # Seperates the VT and Bond slice of the income over time
+map_file = db.load_data(IOFILE)
+map_file = {}
+MAGIC_DIG = 14.66671875  # Separates the VT and Bond slice of the income over time
 yearly_init_cash = 1000000
 VT_INTEREST_RATE = 0.08
 BOND_INTEREST_RATE = 0.08
@@ -20,7 +20,7 @@ EXPENSE_RATIO = 0.0007
 elapsed_time = 0
 total_interest = 0
 total_withdrawals = 0
-mapfile["Year 0"] = {
+map_file["Year 0"] = {
     "Total annual earning": 0,
     "Annual index earnings": 0,
     "Annual bond earnings": 0,
@@ -51,7 +51,7 @@ while elapsed_time <= TIMELINE:
     annual_spend = WITHDRAWAL_RATE * (total_vt_earnings + total_bond_earnings)
     yearly_init_cash = total_vt_earnings + total_bond_earnings - annual_spend
     elapsed_time += 1
-    mapfile[f"Year {elapsed_time}"] = {
+    map_file[f"Year {elapsed_time}"] = {
         "Total annual earning": total_vt_earnings + total_bond_earnings,
         "Annual index earnings": total_vt_earnings,
         "Annual bond earnings": total_bond_earnings,
@@ -63,9 +63,9 @@ while elapsed_time <= TIMELINE:
     total_interest += (
         total_vt_earnings
         + total_bond_earnings
-        - mapfile[f"Year {elapsed_time - 1}"]["Total annual earning"]
+        - map_file[f"Year {elapsed_time - 1}"]["Total annual earning"]
     )
     total_withdrawals += annual_spend
-db.save_data(mapfile, IOFILE)
+db.save_data(map_file, IOFILE)
 print(f"Total interest: {total_interest}")
 print(f"Total withdrawals: {total_withdrawals}")

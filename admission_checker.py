@@ -125,7 +125,7 @@ def is_eligible(info):
     for subject in info["WAEC grade"]:
         if info["WAEC grade"][subject] in ["D7", "E8", "F9"]:
             return eligible
-    if info["Eligigbility Score"] < 50:
+    if info["Eligibility Score"] < 50:
         return eligible
     eligible = True
     return eligible
@@ -149,7 +149,7 @@ def scrapper():
     info["UTME score"]["File Path"] = (
         f"C:\\Users\\mercy\\Downloads\\{surname}_{firstname}_{middlename}_Result_Slip.PDF"
     )
-    info["Eligigbility Score"] = eligibility_score(info)
+    info["Eligibility Score"] = eligibility_score(info)
     info["Admission"] = bool(is_eligible(info))
     save_data(info, information)
     print(f"info burnt to {surname}_{firstname}_{middlename}.json")
